@@ -3,65 +3,76 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Smart Education Toolbox</title>
+<title>Smart Education Toolbox PRO</title>
+
 <style>
-body {
-  font-family: Arial, sans-serif;
-  margin: 0;
-  background: #f4f6f9;
-  color: #222;
+body{
+  font-family:Arial,sans-serif;
+  margin:0;
+  background:#f4f6f9;
+  color:#222;
 }
-header {
-  background: #2c3e50;
-  color: white;
-  padding: 15px;
-  text-align: center;
+
+header{
+  background:#2c3e50;
+  color:#fff;
+  text-align:center;
+  padding:15px;
 }
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  background: #34495e;
+
+nav{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  background:#34495e;
 }
-nav button {
-  margin: 5px;
-  padding: 10px;
-  border: none;
-  cursor: pointer;
-  background: #ecf0f1;
-  border-radius: 5px;
+
+nav button{
+  margin:5px;
+  padding:10px;
+  border:none;
+  cursor:pointer;
+  background:#ecf0f1;
+  border-radius:5px;
 }
-nav button:hover {
-  background: #bdc3c7;
+
+nav button:hover{
+  background:#bdc3c7;
 }
-.container {
-  padding: 20px;
+
+.container{
+  padding:20px;
 }
-.tool {
-  display: none;
-  background: white;
-  padding: 20px;
-  border-radius: 10px;
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+
+.tool{
+  display:none;
+  background:#fff;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 0 10px rgba(0,0,0,0.1);
 }
-.active {
-  display: block;
+
+.active{
+  display:block;
 }
-input, select {
-  padding: 8px;
-  margin: 5px;
+
+input,select{
+  padding:8px;
+  margin:5px;
 }
-button.action {
-  padding: 8px 12px;
-  margin-top: 10px;
-  cursor: pointer;
+
+button.action{
+  padding:8px 12px;
+  margin-top:10px;
+  cursor:pointer;
 }
 </style>
 </head>
+
 <body>
 
 <header>
-  <h1>📚 Smart Education Toolbox</h1>
+  <h1>📚 Smart Education Toolbox PRO</h1>
 </header>
 
 <nav>
@@ -75,151 +86,84 @@ button.action {
 
 <div class="container">
 
-  <!-- Calculator -->
-  <div id="calc" class="tool active">
-    <h2>🧮 Calculator</h2>
-    <input id="c1" type="number" placeholder="Num 1">
-    <input id="c2" type="number" placeholder="Num 2"><br>
-    <button class="action" onclick="calc('+')">+</button>
-    <button class="action" onclick="calc('-')">-</button>
-    <button class="action" onclick="calc('*')">×</button>
-    <button class="action" onclick="calc('/')">÷</button>
-    <p id="cresult"></p>
-  </div>
+<!-- Calculator -->
+<div id="calc" class="tool active">
+  <h2>🧮 Calculator</h2>
+  <input id="c1" type="number" placeholder="Num 1">
+  <input id="c2" type="number" placeholder="Num 2"><br>
+  <button class="action" onclick="calc('+')">+</button>
+  <button class="action" onclick="calc('-')">-</button>
+  <button class="action" onclick="calc('*')">×</button>
+  <button class="action" onclick="calc('/')">÷</button>
+  <p id="cresult"></p>
+</div>
 
-  <!-- Converter -->
-  <div id="convert" class="tool">
-    <h2>🔢 Unit Converter (cm ↔ inch)</h2>
-    <input id="unitVal" type="number" placeholder="Value">
-    <select id="unitType">
-      <option value="cmtoinch">cm → inch</option>
-      <option value="inchtocm">inch → cm</option>
-    </select>
-    <button class="action" onclick="convert()">Convert</button>
-    <p id="convertResult"></p>
-  </div>
+<!-- Converter -->
+<div id="convert" class="tool">
+  <h2>🔢 Unit Converter</h2>
+  <input id="unitVal" type="number" placeholder="Value">
+  <select id="unitType">
+    <option value="cmtoinch">cm → inch</option>
+    <option value="inchtocm">inch → cm</option>
+  </select>
+  <button class="action" onclick="convert()">Convert</button>
+  <p id="convertResult"></p>
+</div>
 
-  <!-- Currency Converter -->
-  <div id="currency" class="tool">
-    <h2>💱 Currency Converter</h2>
-    <input id="money" type="number" placeholder="Amount">
-    <select id="curType">
-      <option value="myrToUsd">MYR → USD</option>
-      <option value="usdToMyr">USD → MYR</option>
-      <option value="myrToEur">MYR → EUR</option>
-      <option value="eurToMyr">EUR → MYR</option>
-    </select>
-    <button class="action" onclick="convertMoney()">Convert</button>
-    <p id="moneyResult"></p>
-  </div>
+<!-- Currency -->
+<div id="currency" class="tool">
+  <h2>💱 Live Currency Converter</h2>
 
-  <!-- Timer -->
-  <div id="timer" class="tool">
-    <h2>⏱ Timer</h2>
-    <input id="time" type="number" placeholder="Seconds">
-    <button class="action" onclick="startTimer()">Start</button>
-    <p id="timerDisplay"></p>
-  </div>
+  <input id="amount" type="number" placeholder="Amount">
 
-  <!-- Random -->
-  <div id="random" class="tool">
-    <h2>🎲 Random Number</h2>
-    <input id="min" type="number" placeholder="Min">
-    <input id="max" type="number" placeholder="Max">
-    <button class="action" onclick="randomNum()">Generate</button>
-    <p id="randResult"></p>
-  </div>
+  <select id="from">
+    <option>MYR</option>
+    <option>USD</option>
+    <option>EUR</option>
+    <option>GBP</option>
+    <option>JPY</option>
+  </select>
 
-  <!-- Password -->
-  <div id="pass" class="tool">
-    <h2>🔐 Password Generator</h2>
-    <input id="len" type="number" placeholder="Length">
-    <button class="action" onclick="genPass()">Generate</button>
-    <p id="passResult"></p>
-  </div>
+  <select id="to">
+    <option>USD</option>
+    <option>MYR</option>
+    <option>EUR</option>
+    <option>GBP</option>
+    <option>JPY</option>
+  </select>
+
+  <button class="action" onclick="convertMoney()">Convert</button>
+  <p id="moneyResult"></p>
+</div>
+
+<!-- Timer -->
+<div id="timer" class="tool">
+  <h2>⏱ Timer</h2>
+  <input id="time" type="number" placeholder="Seconds">
+  <button class="action" onclick="startTimer()">Start</button>
+  <p id="timerDisplay"></p>
+</div>
+
+<!-- Random -->
+<div id="random" class="tool">
+  <h2>🎲 Random Number</h2>
+  <input id="min" type="number" placeholder="Min">
+  <input id="max" type="number" placeholder="Max">
+  <button class="action" onclick="randomNum()">Generate</button>
+  <p id="randResult"></p>
+</div>
+
+<!-- Password -->
+<div id="pass" class="tool">
+  <h2>🔐 Password Generator</h2>
+  <input id="len" type="number" placeholder="Length">
+  <button class="action" onclick="genPass()">Generate</button>
+  <p id="passResult"></p>
+</div>
 
 </div>
 
-<script>
-function showTool(id){
-  document.querySelectorAll('.tool').forEach(t => t.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-}
-
-// Calculator
-function calc(op){
-  let a = parseFloat(document.getElementById('c1').value);
-  let b = parseFloat(document.getElementById('c2').value);
-  let res;
-  if(op=='+') res=a+b;
-  if(op=='-') res=a-b;
-  if(op=='*') res=a*b;
-  if(op=='/') res=b!==0?a/b:'Error';
-  document.getElementById('cresult').innerText="Result: "+res;
-}
-
-// Converter
-function convert(){
-  let val = parseFloat(document.getElementById('unitVal').value);
-  let type = document.getElementById('unitType').value;
-  let res;
-  if(type=='cmtoinch') res = val/2.54;
-  if(type=='inchtocm') res = val*2.54;
-  document.getElementById('convertResult').innerText="Result: "+res;
-}
-
-// Currency Converter (STATIC)
-function convertMoney(){
-  let amount = parseFloat(document.getElementById('money').value);
-  let type = document.getElementById('curType').value;
-  let result;
-
-  let myrToUsd = 0.21;
-  let usdToMyr = 4.70;
-  let myrToEur = 0.19;
-  let eurToMyr = 5.20;
-
-  if(type === "myrToUsd") result = amount * myrToUsd;
-  if(type === "usdToMyr") result = amount * usdToMyr;
-  if(type === "myrToEur") result = amount * myrToEur;
-  if(type === "eurToMyr") result = amount * eurToMyr;
-
-  document.getElementById("moneyResult").innerText = "Result: " + result.toFixed(2);
-}
-
-// Timer
-function startTimer(){
-  let t = parseInt(document.getElementById('time').value);
-  let display = document.getElementById('timerDisplay');
-  let interval = setInterval(()=>{
-    display.innerText = t;
-    t--;
-    if(t<0){
-      clearInterval(interval);
-      display.innerText="Done!";
-    }
-  },1000);
-}
-
-// Random
-function randomNum(){
-  let min = parseInt(document.getElementById('min').value);
-  let max = parseInt(document.getElementById('max').value);
-  let r = Math.floor(Math.random()*(max-min+1))+min;
-  document.getElementById('randResult').innerText=r;
-}
-
-// Password
-function genPass(){
-  let len = parseInt(document.getElementById('len').value);
-  let chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%";
-  let pass="";
-  for(let i=0;i<len;i++){
-    pass += chars[Math.floor(Math.random()*chars.length)];
-  }
-  document.getElementById('passResult').innerText=pass;
-}
-</script>
+<script src="java.js"></script>
 
 </body>
 </html>
