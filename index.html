@@ -67,6 +67,7 @@ button.action {
 <nav>
   <button onclick="showTool('calc')">Calculator</button>
   <button onclick="showTool('convert')">Converter</button>
+  <button onclick="showTool('currency')">Currency</button>
   <button onclick="showTool('timer')">Timer</button>
   <button onclick="showTool('random')">Random</button>
   <button onclick="showTool('pass')">Password</button>
@@ -96,6 +97,20 @@ button.action {
     </select>
     <button class="action" onclick="convert()">Convert</button>
     <p id="convertResult"></p>
+  </div>
+
+  <!-- Currency Converter -->
+  <div id="currency" class="tool">
+    <h2>💱 Currency Converter</h2>
+    <input id="money" type="number" placeholder="Amount">
+    <select id="curType">
+      <option value="myrToUsd">MYR → USD</option>
+      <option value="usdToMyr">USD → MYR</option>
+      <option value="myrToEur">MYR → EUR</option>
+      <option value="eurToMyr">EUR → MYR</option>
+    </select>
+    <button class="action" onclick="convertMoney()">Convert</button>
+    <p id="moneyResult"></p>
   </div>
 
   <!-- Timer -->
@@ -151,6 +166,25 @@ function convert(){
   if(type=='cmtoinch') res = val/2.54;
   if(type=='inchtocm') res = val*2.54;
   document.getElementById('convertResult').innerText="Result: "+res;
+}
+
+// Currency Converter (STATIC)
+function convertMoney(){
+  let amount = parseFloat(document.getElementById('money').value);
+  let type = document.getElementById('curType').value;
+  let result;
+
+  let myrToUsd = 0.21;
+  let usdToMyr = 4.70;
+  let myrToEur = 0.19;
+  let eurToMyr = 5.20;
+
+  if(type === "myrToUsd") result = amount * myrToUsd;
+  if(type === "usdToMyr") result = amount * usdToMyr;
+  if(type === "myrToEur") result = amount * myrToEur;
+  if(type === "eurToMyr") result = amount * eurToMyr;
+
+  document.getElementById("moneyResult").innerText = "Result: " + result.toFixed(2);
 }
 
 // Timer
