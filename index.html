@@ -12,21 +12,18 @@ body{
   background:#f4f6f9;
   color:#222;
 }
-
 header{
   background:#2c3e50;
   color:#fff;
   text-align:center;
   padding:15px;
 }
-
 nav{
   display:flex;
   flex-wrap:wrap;
   justify-content:center;
   background:#34495e;
 }
-
 nav button{
   margin:5px;
   padding:10px;
@@ -35,15 +32,8 @@ nav button{
   background:#ecf0f1;
   border-radius:5px;
 }
-
-nav button:hover{
-  background:#bdc3c7;
-}
-
-.container{
-  padding:20px;
-}
-
+nav button:hover{background:#bdc3c7;}
+.container{padding:20px;}
 .tool{
   display:none;
   background:#fff;
@@ -51,24 +41,19 @@ nav button:hover{
   border-radius:10px;
   box-shadow:0 0 10px rgba(0,0,0,0.1);
 }
-
-.active{
-  display:block;
-}
-
+.active{display:block;}
 input,select{
   padding:8px;
   margin:5px;
 }
-
 button.action{
   padding:8px 12px;
   margin-top:10px;
   cursor:pointer;
 }
 </style>
-</head>
 
+</head>
 <body>
 
 <header>
@@ -86,7 +71,7 @@ button.action{
 
 <div class="container">
 
-<!-- Calculator -->
+<!-- CALCULATOR -->
 <div id="calc" class="tool active">
   <h2>🧮 Calculator</h2>
   <input id="c1" type="number" placeholder="Num 1">
@@ -98,22 +83,29 @@ button.action{
   <p id="cresult"></p>
 </div>
 
-<!-- Converter -->
+<!-- UNIT CONVERTER -->
 <div id="convert" class="tool">
   <h2>🔢 Unit Converter</h2>
   <input id="unitVal" type="number" placeholder="Value">
   <select id="unitType">
-    <option value="cmtoinch">cm → inch</option>
-    <option value="inchtocm">inch → cm</option>
+    <option value="cm_to_mm">cm → mm</option>
+    <option value="mm_to_cm">mm → cm</option>
+    <option value="cm_to_m">cm → m</option>
+    <option value="m_to_cm">m → cm</option>
+    <option value="m_to_km">m → km</option>
+    <option value="km_to_m">km → m</option>
+    <option value="inch_to_cm">inch → cm</option>
+    <option value="cm_to_inch">cm → inch</option>
+    <option value="ft_to_m">ft → m</option>
+    <option value="m_to_ft">m → ft</option>
   </select>
   <button class="action" onclick="convert()">Convert</button>
   <p id="convertResult"></p>
 </div>
 
-<!-- Currency -->
+<!-- CURRENCY -->
 <div id="currency" class="tool">
   <h2>💱 Live Currency Converter</h2>
-
   <input id="amount" type="number" placeholder="Amount">
 
   <select id="from">
@@ -136,7 +128,7 @@ button.action{
   <p id="moneyResult"></p>
 </div>
 
-<!-- Timer -->
+<!-- TIMER -->
 <div id="timer" class="tool">
   <h2>⏱ Timer</h2>
   <input id="time" type="number" placeholder="Seconds">
@@ -144,7 +136,7 @@ button.action{
   <p id="timerDisplay"></p>
 </div>
 
-<!-- Random -->
+<!-- RANDOM -->
 <div id="random" class="tool">
   <h2>🎲 Random Number</h2>
   <input id="min" type="number" placeholder="Min">
@@ -153,7 +145,7 @@ button.action{
   <p id="randResult"></p>
 </div>
 
-<!-- Password -->
+<!-- PASSWORD -->
 <div id="pass" class="tool">
   <h2>🔐 Password Generator</h2>
   <input id="len" type="number" placeholder="Length">
@@ -163,7 +155,100 @@ button.action{
 
 </div>
 
-<script src="java.js"></script>
+<script>
+
+function showTool(id){
+  document.querySelectorAll('.tool').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// CALCULATOR
+function calc(op){
+  let a = parseFloat(document.getElementById('c1').value);
+  let b = parseFloat(document.getElementById('c2').value);
+  let r;
+  if(op=='+') r=a+b;
+  if(op=='-') r=a-b;
+  if(op=='*') r=a*b;
+  if(op=='/') r=b!=0?a/b:"Error";
+  document.getElementById('cresult').innerText=r;
+}
+
+// UNIT CONVERTER
+function convert(){
+  let v = parseFloat(document.getElementById('unitVal').value);
+  let t = document.getElementById('unitType').value;
+
+  if(isNaN(v)){
+    document.getElementById('convertResult').innerText="Enter value";
+    return;
+  }
+
+  let r;
+
+  if(t=="cm_to_mm") r=v*10;
+  if(t=="mm_to_cm") r=v/10;
+  if(t=="cm_to_m") r=v/100;
+  if(t=="m_to_cm") r=v*100;
+  if(t=="m_to_km") r=v/1000;
+  if(t=="km_to_m") r=v*1000;
+  if(t=="inch_to_cm") r=v*2.54;
+  if(t=="cm_to_inch") r=v/2.54;
+  if(t=="ft_to_m") r=v*0.3048;
+  if(t=="m_to_ft") r=v/0.3048;
+
+  document.getElementById('convertResult').innerText="Result: "+r.toFixed(4);
+}
+
+// CURRENCY API
+async function convertMoney(){
+  let amount=document.getElementById('amount').value;
+  let from=document.getElementById('from').value;
+  let to=document.getElementById('to').value;
+
+  if(!amount) return;
+
+  let url=`https://api.exchangerate.host/convert?from=${from}&to=${to}&amount=${amount}`;
+
+  try{
+    let res=await fetch(url);
+    let data=await res.json();
+    document.getElementById('moneyResult').innerText="Result: "+data.result+" "+to;
+  }catch(e){
+    document.getElementById('moneyResult').innerText="API Error";
+  }
+}
+
+// TIMER
+function startTimer(){
+  let t=parseInt(document.getElementById('time').value);
+  let d=document.getElementById('timerDisplay');
+
+  let x=setInterval(()=>{
+    d.innerText=t;
+    t--;
+    if(t<0){clearInterval(x);d.innerText="Done!";}
+  },1000);
+}
+
+// RANDOM
+function randomNum(){
+  let min=parseInt(document.getElementById('min').value);
+  let max=parseInt(document.getElementById('max').value);
+  let r=Math.floor(Math.random()*(max-min+1))+min;
+  document.getElementById('randResult').innerText=r;
+}
+
+// PASSWORD
+function genPass(){
+  let len=parseInt(document.getElementById('len').value);
+  let c="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%";
+  let p="";
+  for(let i=0;i<len;i++) p+=c[Math.floor(Math.random()*c.length)];
+  document.getElementById('passResult').innerText=p;
+}
+
+</script>
 
 </body>
 </html>
