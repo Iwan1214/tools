@@ -39,15 +39,17 @@ async function convertMoney(){
 
   if(!amount) return;
 
-  let url = `https://api.frankfurter.app/latest?amount=${amount}&from=${from}&to=${to}`;
+  let url = `https://api.exchangerate.host/convert?from=${from}&to=${to}&amount=${amount}`;
 
   try{
     let res = await fetch(url);
     let data = await res.json();
+
     document.getElementById('moneyResult').innerText =
-      `Result: ${data.rates[to]} ${to}`;
+      "Result: " + data.result + " " + to;
+
   }catch(e){
-    document.getElementById('moneyResult').innerText = "API Error";
+    document.getElementById('moneyResult').innerText = "Error loading API";
   }
 }
 
